@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TypeRush — Practice</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body class="tr-dashboard">
+    <div class="background-text">
+        <div class="scroll-text">
+            TYPERUSH • SPEED • ACCURACY • TYPERUSH • SPEED • ACCURACY •
+        </div>
+    </div>
+
+    <div class="tr-layout">
+        <aside class="tr-sidebar">
+            <div class="tr-brand">
+                <h1>Type<span>Rush</span></h1>
+                <p>Type Fast. Go Further.</p>
+            </div>
+
+            <nav class="tr-navigation" aria-label="Dashboard sections">
+                <button type="button" class="tr-nav-item active" data-section="practice">
+                    <span>⌨️</span>
+                    Practice
+                </button>
+                <button type="button" class="tr-nav-item" data-section="competition">
+                    <span>🏆</span>
+                    Competition
+                </button>
+                <button type="button" class="tr-nav-item" data-section="leaderboard">
+                    <span>🥇</span>
+                    Leaderboard
+                </button>
+                <button type="button" class="tr-nav-item" data-section="profile">
+                    <span>👤</span>
+                    My Profile
+                </button>
+            </nav>
+
+            <div class="tr-performance">
+                <h3>Your Performance</h3>
+                <div class="tr-stat-row">
+                    <span>WPM</span>
+                    <strong id="wpm">0</strong>
+                </div>
+                <div class="tr-stat-row">
+                    <span>Accuracy</span>
+                    <strong id="accuracy">100%</strong>
+                </div>
+                <div class="tr-stat-row">
+                    <span>Time</span>
+                    <strong><span id="timer">60</span>s</strong>
+                </div>
+                <div class="tr-stat-row">
+                    <span>Characters</span>
+                    <strong id="characters">0</strong>
+                </div>
+            </div>
+
+            <div class="tr-motivation">
+                <h3 id="racerGreeting">Keep going!</h3>
+                <p>Stay sharp and build speed without losing accuracy.</p>
+            </div>
+
+            <div class="tr-sidebar-footer">
+                PRACTICE • IMPROVE • EXCEL
+            </div>
+        </aside>
+
+        <main class="tr-main">
+            <header class="tr-topbar">
+                <div>
+                    <div id="racerTag">WELCOME, RACER</div>
+                    <p id="racerSubtext">Challenge yourself and climb the TypeRush leaderboard.</p>
+                </div>
+
+                <button type="button" id="logoutBtn" class="tr-logout">
+                    Logout
+                </button>
+            </header>
+
+            <section id="section-practice" class="tr-section active">
+                <div class="tr-section-heading">
+                    <div>
+                        <div class="tag">LIVE TYPING ARENA</div>
+                        <h1>Practice <span>Mode</span></h1>
+                        <p>Improve your typing speed and accuracy one keystroke at a time.</p>
+                    </div>
+                    <div class="tr-heading-tag">Type faster. Achieve more!</div>
+                </div>
+
+                <div class="tr-practice-card">
+                    <div class="tr-passage-container">
+                        <h3>Type the following text:</h3>
+                        <div id="passage" class="passage" aria-live="polite"></div>
+                    </div>
+
+                    <textarea
+                        id="typingInput"
+                        placeholder="Start typing here..."
+                        disabled
+                        spellcheck="false"
+                        autocomplete="off"
+                        autocorrect="off"
+                        autocapitalize="off"
+                    ></textarea>
+
+                    <div class="tr-actions">
+                        <button type="button" id="startTest" class="tr-primary-btn">
+                            Start Test
+                        </button>
+                        <button type="button" id="restartTest" class="tr-secondary-btn">
+                            Restart
+                        </button>
+                    </div>
+
+                    <p id="testStatus">Press Start Test when you're ready.</p>
+
+                    <div id="result" class="result-box" hidden>
+                        <h2>Test Complete</h2>
+                        <h1 id="finalWpm">0 WPM</h1>
+                        <p id="finalAccuracy">Accuracy: 100%</p>
+                        <p id="finalCharacters">Characters Typed: 0</p>
+                        <button type="button" id="tryAgain" class="tr-primary-btn">
+                            Try Again
+                        </button>
+                    </div>
+                </div>
+
+                <div class="tr-bottom-message">
+                    ★ PRACTICE • IMPROVE • EXCEL
+                </div>
+            </section>
+
+            <section id="section-competition" class="tr-section">
+                <div class="tr-section-heading">
+                    <div>
+                        <div class="tag">HEAD-TO-HEAD</div>
+                        <h1>Typing <span>Competition</span></h1>
+                        <p>Race against incoming speed benchmarks and push your limits.</p>
+                    </div>
+                    <div class="tr-heading-tag">Season Arena</div>
+                </div>
+
+                <div class="tr-feature-banner">
+                    <span>🏆</span>
+                    <div>
+                        <h2>Timed Sprint Challenges</h2>
+                        <p>Lock in clean accuracy under pressure to climb higher on the TypeRush board.</p>
+                    </div>
+                </div>
+
+                <div class="tr-card-grid">
+                    <div class="tr-info-card">
+                        <span>⚡</span>
+                        <h3>Target Pace</h3>
+                        <p>Aim for steady rhythm over frantic bursts.</p>
+                        <strong>80 WPM</strong>
+                    </div>
+                    <div class="tr-info-card">
+                        <span>🎯</span>
+                        <h3>Precision Goal</h3>
+                        <p>Keep errors low so every keystroke counts.</p>
+                        <strong>97%+</strong>
+                    </div>
+                    <div class="tr-info-card">
+                        <span>⏱️</span>
+                        <h3>Standard Round</h3>
+                        <p>Consistent 60-second sprint format.</p>
+                        <strong>60s</strong>
+                    </div>
+                </div>
+
+                <div class="tr-coming-soon">
+                    <h3>Multiplayer Matchmaking</h3>
+                    <p>Live head-to-head rooms are being tuned for smooth real-time racing.</p>
+                    <span>COMING SOON</span>
+                </div>
+            </section>
+
+            <section id="section-leaderboard" class="tr-section">
+                <div class="tr-section-heading">
+                    <div>
+                        <div class="tag">TOP RACERS</div>
+                        <h1><span>Leaderboard</span></h1>
+                        <p>See how top speeds stack up across the TypeRush track.</p>
+                    </div>
+                    <div class="tr-heading-tag">60s Benchmark</div>
+                </div>
+
+                <div class="tr-leaderboard-card">
+                    <div class="tr-leaderboard-heading">
+                        <div>
+                            <h2>Fastest Racers</h2>
+                            <p>Sample track standings while live score syncing is connected.</p>
+                        </div>
+                        <span>LIVE BOARD</span>
+                    </div>
+
+                    <div class="tr-leaderboard-table">
+                        <div class="tr-leaderboard-row tr-table-head">
+                            <span>Rank</span>
+                            <span>Racer</span>
+                            <span>WPM</span>
+                            <span>Accuracy</span>
+                        </div>
+                        <div class="tr-leaderboard-row">
+                            <span>#1</span>
+                            <span>Kaito</span>
+                            <span>118</span>
+                            <span>99.1%</span>
+                        </div>
+                        <div class="tr-leaderboard-row">
+                            <span>#2</span>
+                            <span>Nova</span>
+                            <span>104</span>
+                            <span>98.4%</span>
+                        </div>
+                        <div class="tr-leaderboard-row">
+                            <span>#3</span>
+                            <span>Zero</span>
+                            <span>95</span>
+                            <span>97.8%</span>
+                        </div>
+                    </div>
+
+                    <p class="tr-demo-note">Demo leaderboard figures shown for UI layout.</p>
+                </div>
+            </section>
+
+            <section id="section-profile" class="tr-section">
+                <div class="tr-section-heading">
+                    <div>
+                        <div class="tag">RACER CARD</div>
+                        <h1>My <span>Profile</span></h1>
+                        <p>Your current session identity and quick stats.</p>
+                    </div>
+                    <div class="tr-heading-tag">Active Session</div>
+                </div>
+
+                <div class="tr-profile-card">
+                    <div class="tr-profile-avatar">
+                        <span>⚡</span>
+                    </div>
+                    <h2 id="profileName">Racer</h2>
+                    <p id="profileEmail">Session active on TypeRush</p>
+                    <span class="tr-member-badge">TYPERUSH CONTENDER</span>
+                </div>
+
+                <div class="tr-profile-stats">
+                    <div class="tr-info-card">
+                        <span>🚀</span>
+                        <h3>Current WPM</h3>
+                        <strong id="profileWpm">0</strong>
+                    </div>
+                    <div class="tr-info-card">
+                        <span>🎯</span>
+                        <h3>Current Accuracy</h3>
+                        <strong id="profileAccuracy">100%</strong>
+                    </div>
+                    <div class="tr-info-card">
+                        <span>⌨️</span>
+                        <h3>Characters Typed</h3>
+                        <strong id="profileChars">0</strong>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="auth-config.js"></script>
+    <script src="typing.js"></script>
+</body>
+</html>
